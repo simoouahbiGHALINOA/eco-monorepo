@@ -1,0 +1,16 @@
+replicaCount: 1
+image:
+  repository: eco-analytics-ingest
+  tag: latest
+  pullPolicy: IfNotPresent
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+env:
+  NODE_ENV: production
+  NATS_URL: "nats://nats:4222"
+  CLICKHOUSE_HOST: "http://clickhouse:8123"

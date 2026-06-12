@@ -1,0 +1,15 @@
+{
+  "name": "@eco/config",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./ports": "./ports.js",
+    "./ports.js": "./ports.js"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

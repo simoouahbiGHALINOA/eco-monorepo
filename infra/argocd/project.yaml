@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: eco-project
+spec:
+  description: "Project for ECO Ecosystem Microservices"
+  sourceRepos:
+    - "*wildcard*"
+  destinations:
+    - namespace: eco-*
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: '*'
+    - namespace: '*'

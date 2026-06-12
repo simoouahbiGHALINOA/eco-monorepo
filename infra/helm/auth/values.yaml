@@ -1,0 +1,21 @@
+replicaCount: 1
+image:
+  repository: eco-auth
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 3006
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+env:
+  NODE_ENV: production
+  PORT: "3006"
+  DATABASE_URL: "postgresql://postgres:postgres@postgres:5432/eco_db"
+  JWT_SECRET: "replace-with-secret"
+  REFRESH_TOKEN_SECRET: "replace-with-secret"

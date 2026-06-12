@@ -1,0 +1,34 @@
+# Deployment of Core Infrastructure Components
+- name: Deploy Core Infrastructure
+  hosts: all
+  become: yes
+  tasks:
+    - name: Deploy PostgreSQL (on db_servers)
+      when: inventory_hostname in groups['db_servers']
+      docker_container:
+        name: postgres
+        image: postgres:15-alpine
+        env:
+          POSTGRES_PASSWORD: "change-me-in-production"
+        ports:
+          - "5432:5432"
+        restart_policy: always
+
+    - name: Deploy Redis (on cache_servers)
+      when: inventory_hostname in groups['cache_servers']
+      docker_container:
+        name: redis
+        image: redis:7-alpine
+        ports:
+          - "6379:6379"
+        restart_policy: always
+
+    - name: Deploy NATS (on messaging_servers)
+      when: inventory_hostname in groups['messaging_servers']
+      docker_container:
+        name: nats
+        image: nats:latest
+        ports:
+          - "4222:4222"
+          - "8222:8222"
+        restart_policy: always

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: eco-postgres
+  namespace: eco
+  labels:
+    app: eco-postgres
+spec:
+  type: ClusterIP
+  selector:
+    app: eco-postgres
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: 5432

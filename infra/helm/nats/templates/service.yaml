@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nats
+  labels:
+    app: nats
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - name: client
+      port: {{ .Values.service.clientPort }}
+      targetPort: {{ .Values.service.clientPort }}
+    - name: monitoring
+      port: {{ .Values.service.monitorPort }}
+      targetPort: {{ .Values.service.monitorPort }}
+  selector:
+    app: nats

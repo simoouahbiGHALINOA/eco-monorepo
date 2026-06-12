@@ -1,0 +1,32 @@
+{
+    "name":  "@eco/mobile",
+    "version":  "0.0.1",
+    "main":  "index.js",
+    "scripts":  {
+                    "start":  "expo start",
+                    "android":  "expo run:android",
+                    "ios":  "expo run:ios",
+                    "web":  "expo start --web",
+                    "lint":  "eslint .",
+                    "type-check":  "tsc",
+                    "typecheck":  "tsc --noEmit"
+                },
+    "dependencies":  {
+                         "expo":  "~50.0.0",
+                         "expo-status-bar":  "~1.11.1",
+                         "react":  "18.2.0",
+                         "react-native":  "0.73.4",
+                         "@react-navigation/native":  "^6.1.9",
+                         "@react-navigation/stack":  "^6.3.20",
+                         "react-native-screens":  "~3.29.0",
+                         "react-native-safe-area-context":  "4.8.2",
+                         "react-native-gesture-handler":  "~2.14.0"
+                     },
+    "devDependencies":  {
+                            "@types/react":  "~18.2.45",
+                            "@types/react-native":  "^0.73.0",
+                            "typescript":  "^5.3.3",
+                            "eslint":  "^8.55.0"
+                        },
+    "private":  true
+}

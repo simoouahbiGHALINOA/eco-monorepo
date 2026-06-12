@@ -1,0 +1,11 @@
+{
+  "installCommand": "bun install",
+  "buildCommand": "bun run build --filter=@eco/web",
+  "outputDirectory": "apps/web/.next",
+  "experimentalServices": {
+    "web": {
+      "routePrefix": "/",
+      "framework": "nextjs"
+    }
+  }
+}

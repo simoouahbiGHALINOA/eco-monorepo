@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: eco-billing-service
+  namespace: eco
+  labels:
+    app: eco-billing-service
+spec:
+  type: ClusterIP
+  selector:
+    app: eco-billing-service
+  ports:
+    - name: http
+      port: 6000
+      targetPort: 6000

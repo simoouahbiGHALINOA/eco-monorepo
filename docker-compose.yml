@@ -1,0 +1,286 @@
+services:
+  # NoSQL Database (Primary)
+  mongodb:
+    image: mongo:6
+    container_name: eco-mongodb
+    restart: always
+    # Commented out auth for local replica set simplicity
+    # environment:
+    #   MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-admin}
+    #   MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-password}
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    command: mongod --replSet rs0 --bind_ip_all
+    networks:
+      - eco-network
+
+  # Cache & Message Broker
+  redis:
+    image: redis:7-alpine
+    container_name: eco-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - eco-network
+
+  # Vector Database for AI/RAG
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: eco-qdrant
+    restart: always
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - eco-network
+
+  # Messaging System
+  nats:
+    image: nats:latest
+    container_name: eco-nats
+    restart: always
+    command: -js
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+    networks:
+      - eco-network
+
+  # --- Observability Stack ---
+  
+  # Prometheus for Metrics
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: eco-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./infra/observability/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    networks:
+      - eco-network
+
+  # Grafana for Dashboards
+  grafana:
+    image: grafana/grafana:latest
+    container_name: eco-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana_data:/var/lib/grafana
+    networks:
+      - eco-network
+    depends_on:
+      - prometheus
+      - loki
+      - jaeger
+
+  # Loki for Centralized Logging
+  loki:
+    image: grafana/loki:latest
+    container_name: eco-loki
+    ports:
+      - "3100:3100"
+    command: -config.file=/etc/loki/local-config.yaml
+    networks:
+      - eco-network
+
+  # Promtail for Log Shipping (Agent)
+  promtail:
+    image: grafana/promtail:latest
+    container_name: eco-promtail
+    volumes:
+      - /var/log:/var/log
+      - ./infra/observability/promtail-config.yml:/etc/promtail/config.yml
+    command: -config.file=/etc/promtail/config.yml
+    networks:
+      - eco-network
+
+  # Jaeger for Distributed Tracing
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    container_name: eco-jaeger
+    ports:
+      - "16686:16686" # UI
+      - "4317:4317"   # OTLP gRPC
+      - "4318:4318"   # OTLP HTTP
+    networks:
+      - eco-network
+
+  # Analytics Database
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: eco-clickhouse
+    restart: always
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+    networks:
+      - eco-network
+
+  # API Gateway
+  gateway:
+    build: ./services/gateway
+    container_name: eco-gateway
+    ports:
+      - "80:80"
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4317
+      - PROMETHEUS_METRICS_PORT=9090
+    networks:
+      - eco-network
+    depends_on:
+      - search-service
+      - media-processor
+      - ai-worker
+      - realtime-service
+      - notification-service
+      - billing-service
+      - core-compute
+      - jaeger
+      - prometheus
+
+  # Python Services
+  rag-service:
+    build: ./services/python-services/rag-service
+    container_name: eco-rag-service
+    ports:
+      - "8003:8003"
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4317
+    networks:
+      - eco-network
+    depends_on:
+      - qdrant
+      - redis
+      - jaeger
+
+  ai-worker:
+    build: ./services/python-services/ai-worker
+    container_name: eco-ai-worker
+    ports:
+      - "8000:8000"
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4317
+    networks:
+      - eco-network
+    depends_on:
+      - qdrant
+      - redis
+      - jaeger
+
+  media-processor:
+    build: ./services/python-services/media-processor
+    container_name: eco-media-processor
+    ports:
+      - "8001:8001"
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4317
+    networks:
+      - eco-network
+    depends_on:
+      - jaeger
+
+  search-service:
+    build: ./services/python-services/search-service
+    container_name: eco-search-service
+    ports:
+      - "8002:8002"
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4317
+    networks:
+      - eco-network
+    depends_on:
+      - qdrant
+      - jaeger
+
+  # Go Services
+  queue-processor:
+    build: ./services/go-services/queue-processor
+    container_name: eco-queue-processor
+    ports:
+      - "8080:8080"
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4317
+    networks:
+      - eco-network
+    depends_on:
+      - nats
+      - jaeger
+
+  realtime-service:
+    build: ./services/go-services/realtime-service
+    container_name: eco-realtime-service
+    ports:
+      - "8081:8081"
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4317
+    networks:
+      - eco-network
+    depends_on:
+      - jaeger
+
+  notification-service:
+    build: ./services/go-services/notification-service
+    container_name: eco-notification-service
+    ports:
+      - "8082:8082"
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4317
+    networks:
+      - eco-network
+    depends_on:
+      - nats
+      - jaeger
+
+  # Billing Service
+  billing-service:
+    build:
+      context: .
+      dockerfile: services/billing-service/Dockerfile
+    container_name: eco-billing-service
+    ports:
+      - "8085:8080"
+    environment:
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
+      - DATABASE_URL=mongodb://admin:password@mongodb:27017/eco_db?authSource=admin
+      - CLIENT_URL=${CLIENT_URL:-http://localhost:3000}
+    networks:
+      - eco-network
+    depends_on:
+      - mongodb
+      - jaeger
+
+  core-compute:
+    build: ./services/rust-services/core-compute
+    container_name: eco-core-compute
+    networks:
+      - eco-network
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://jaeger:4317
+    depends_on:
+      - jaeger
+
+networks:
+  eco-network:
+    driver: bridge
+
+volumes:
+  mongo_data:
+  redis_data:
+  qdrant_data:
+  prometheus_data:
+  grafana_data:
+  clickhouse_data:

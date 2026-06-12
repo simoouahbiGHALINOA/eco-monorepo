@@ -1,0 +1,21 @@
+replicaCount: 1
+image:
+  repository: eco-brain-api
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 4000
+resources:
+  requests:
+    cpu: 200m
+    memory: 256Mi
+  limits:
+    cpu: 1
+    memory: 1Gi
+env:
+  NODE_ENV: production
+  BRAIN_API_PORT: "4000"
+  NATS_URL: "nats://nats:4222"
+  CLICKHOUSE_HOST: "http://clickhouse:8123"
+  OTEL_EXPORTER_OTLP_ENDPOINT: "http://tempo:4318/v1/traces"

@@ -1,0 +1,32 @@
+{
+    "name":  "streaming",
+    "version":  "0.1.0",
+    "private":  true,
+    "scripts":  {
+                    "dev":  "next dev -p 3018",
+                    "build":  "next build",
+                    "start":  "next start",
+                "lint": "next lint .",
+                    "typecheck":  "tsc --noEmit"
+                },
+    "dependencies":  {
+                         "next":  "latest",
+                         "react":  "latest",
+                         "react-dom":  "latest"
+                     },
+    "devDependencies":  {
+                            "typescript":  "latest",
+                            "@types/node":  "latest",
+                            "@types/react":  "latest",
+                            "@types/react-dom":  "latest",
+                            "eslint":  "latest",
+                            "eslint-config-next":  "latest"
+                        }
+}
+
+
+
+
+
+
+

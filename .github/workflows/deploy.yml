@@ -1,0 +1,42 @@
+name: Deploy
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Kubectl
+        uses: azure/setup-kubectl@v3
+        with:
+          version: '1.28.0'
+
+      - name: Setup Helm
+        uses: azure/setup-helm@v3
+        with:
+          version: '3.12.0'
+
+      - name: Configure kubeconfig
+        run: |
+          echo "${{ secrets.KUBE_CONFIG_DATA }}" | base64 --decode > $HOME/.kube/config
+
+      - name: Apply Kubernetes manifests
+        run: |
+          kubectl apply -f infra/kubernetes --namespace eco
+
+      - name: Install Helm charts
+        run: |
+          helm upgrade --install eco-api infra/helm/api --namespace eco
+          helm upgrade --install eco-auth infra/helm/auth --namespace eco
+          helm upgrade --install eco-brain-api infra/helm/brain-api --namespace eco
+          helm upgrade --install eco-billing-service infra/helm/billing-service --namespace eco
+          helm upgrade --install eco-analytics-ingest infra/helm/analytics-ingest --namespace eco
+          helm upgrade --install eco-nats infra/helm/nats --namespace eco
+          helm upgrade --install eco-clickhouse infra/helm/clickhouse --namespace eco
+          helm upgrade --install eco-postgres infra/helm/postgres --namespace eco
+          helm upgrade --install eco-redis infra/helm/redis --namespace eco

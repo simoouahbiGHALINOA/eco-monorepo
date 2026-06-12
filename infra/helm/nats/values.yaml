@@ -1,0 +1,16 @@
+replicaCount: 1
+image:
+  repository: nats
+  tag: latest
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  clientPort: 4222
+  monitorPort: 8222
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 256Mi

@@ -1,0 +1,5 @@
+# group_vars/all.yml
+---
+env: production
+domain: eco-system.local
+backup_path: /var/backups/eco

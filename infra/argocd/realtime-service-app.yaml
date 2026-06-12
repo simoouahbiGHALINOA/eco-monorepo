@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: eco-realtime-service
+  namespace: argocd
+spec:
+  project: eco-project
+  source:
+    repoURL: 'https://github.com/your-org/eco.git'
+    targetRevision: HEAD
+    path: services/go-services/realtime-service
+    helm:
+      valueFiles:
+        - values.yaml
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: eco-realtime
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

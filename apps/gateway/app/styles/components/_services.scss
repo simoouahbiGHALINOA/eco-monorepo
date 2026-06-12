@@ -1,0 +1,44 @@
+@use '../abstracts/variables' as *;
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.service-card {
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, $accent-glow 0%, transparent 70%);
+    opacity: 0;
+    transition: $transition-smooth;
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+.connection-line {
+  position: absolute;
+  background: linear-gradient(90deg, $primary-color, $secondary-color);
+  height: 2px;
+  box-shadow: 0 0 10px $primary-color;
+  animation: flow 2s linear infinite;
+}
+
+@keyframes flow {
+  0% { transform: translateX(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}

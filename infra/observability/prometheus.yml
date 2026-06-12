@@ -1,0 +1,60 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'eco-gateway'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['gateway:9090']
+
+  - job_name: 'eco-api'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['api:3000']
+
+  - job_name: 'eco-auth'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['auth:3006']
+
+  - job_name: 'eco-brain-api'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['brain-api:4000']
+
+  - job_name: 'eco-billing-service'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['billing-service:6000']
+
+  - job_name: 'eco-nats'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['nats:8222']
+
+  - job_name: 'eco-clickhouse'
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['clickhouse:8123']
+
+  - job_name: 'eco-python-services'
+    static_configs:
+      - targets:
+          - 'rag-service:8003'
+          - 'ai-worker:8000'
+          - 'media-processor:8001'
+          - 'search-service:8002'
+
+  - job_name: 'eco-go-services'
+    static_configs:
+      - targets:
+          - 'queue-processor:8080'
+          - 'realtime-service:8081'
+          - 'notification-service:8082'
+
+  - job_name: 'eco-rust-services'
+    static_configs:
+      - targets:
+          - 'payments-service:8080'
+          - 'core-compute:8080'

@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: analytics-ingest
+  labels:
+    app: analytics-ingest
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: analytics-ingest
+  template:
+    metadata:
+      labels:
+        app: analytics-ingest
+    spec:
+      containers:
+        - name: analytics-ingest
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            - name: NODE_ENV
+              value: {{ .Values.env.NODE_ENV | quote }}
+            - name: NATS_URL
+              value: {{ .Values.env.NATS_URL | quote }}
+            - name: CLICKHOUSE_HOST
+              value: {{ .Values.env.CLICKHOUSE_HOST | quote }}
+          resources:
+            requests:
+              cpu: {{ .Values.resources.requests.cpu }}
+              memory: {{ .Values.resources.requests.memory }}
+            limits:
+              cpu: {{ .Values.resources.limits.cpu }}
+              memory: {{ .Values.resources.limits.memory }}

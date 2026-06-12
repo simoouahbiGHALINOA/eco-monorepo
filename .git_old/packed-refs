@@ -1,0 +1,5 @@
+# pack-refs with: peeled fully-peeled sorted 
+62304da1f48a3399631ee51096f17528a1e9ef0c refs/heads/V-16.7.1
+62304da1f48a3399631ee51096f17528a1e9ef0c refs/remotes/origin/V-16.7.1
+63c0c2eb79ef8c777de79a106c078299aa145e43 refs/remotes/origin/main
+24d2a61181c6553e621f8942e7cbad084696bcc2 refs/tags/v1-live-safe

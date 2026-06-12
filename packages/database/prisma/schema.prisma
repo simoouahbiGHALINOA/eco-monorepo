@@ -1,0 +1,316 @@
+//******** AUTO GENERATED FILE, DO NOT EDIT.  *********
+
+//******** AUTO GENERATED FILE, DO NOT EDIT.  *********
+
+//******** AUTO GENERATED FILE, DO NOT EDIT.  *********
+
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-1.1.x", "debian-openssl-3.0.x", "linux-musl"]
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+  MODERATOR
+}
+
+model User {
+  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+  email         String    @unique
+  username      String    @unique
+  passwordHash  String?
+  role          Role      @default(USER)
+  isVerified    Boolean   @default(false)
+  mfaEnabled    Boolean   @default(false)
+  mfaSecret     String?
+  fullName      String?
+  avatarUrl     String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts      Account[]
+  sessions      Session[]
+  devices       DeviceFingerprint[]
+  roles         UserRole[]
+  loginHistory  LoginHistory[]
+  
+  posts         Post[]
+  comments      Comment[]
+  subscriptions Subscription[]
+  payments      Payment[]
+  aiMemories    AiMemory[]
+  auditLogs     AuditLog[]
+  feeds         Feed[]
+  following     Follow[] @relation("follower")
+  followers     Follow[] @relation("following")
+  invoices      Invoice[]
+  ragContexts   RagContext[]
+  riskScores    RiskScore[]
+  anomalies     AnomalyDetection[]
+  agents        Agent[]
+  transactions  Transaction[]
+  policy        UserPolicy?
+}
+
+model UserRole {
+  id     String @id @default(auto()) @map("_id") @db.ObjectId
+  userId String @db.ObjectId
+  role   Role
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, role])
+}
+
+model UserPolicy {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId     String   @unique @db.ObjectId
+  attributes Json
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model Account {
+  id                String  @id @default(auto()) @map("_id") @db.ObjectId
+  userId            String @db.ObjectId
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider          String
+  providerAccountId String
+  accessToken       String?
+  refreshToken      String?
+  expiresAt         DateTime?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id                 String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId             String @db.ObjectId
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshToken       String   @unique
+  expiresAt          DateTime
+  isRevoked          Boolean  @default(false)
+  deviceFingerprintId String? @db.ObjectId
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model DeviceFingerprint {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId      String @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fingerprint String
+  userAgent   String
+  ipAddress   String
+  lastUsedAt DateTime @default(now())
+  trustScore  Int      @default(100)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([userId, fingerprint])
+}
+
+model LoginHistory {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  userId    String @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Post {
+  id        String    @id @default(auto()) @map("_id") @db.ObjectId
+  title     String
+  content   String
+  authorId  String @db.ObjectId
+  author    User      @relation(fields: [authorId], references: [id])
+  comments  Comment[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Comment {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  content   String
+  postId    String @db.ObjectId
+  post      Post     @relation(fields: [postId], references: [id])
+  authorId  String @db.ObjectId
+  author    User     @relation(fields: [authorId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Subscription {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  planType  String
+  status    String
+  userId    String @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id])
+  startDate DateTime @default(now())
+  endDate   DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Payment {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  amount        Float
+  currency      String
+  status        String
+  userId        String @db.ObjectId
+  user          User     @relation(fields: [userId], references: [id])
+  transactionId String   @unique
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model AiMemory {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  content   String
+  context   String?
+  userId    String @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  action    String
+  details   String?
+  ipAddress String?
+  userId    String @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Feed {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  preferences Json
+  userId      String @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Follow {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  followerId  String @db.ObjectId
+  follower    User     @relation("follower", fields: [followerId], references: [id])
+  followingId String @db.ObjectId
+  following   User     @relation("following", fields: [followingId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([followerId, followingId])
+}
+
+model Invoice {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  amount    Float
+  status    String
+  dueDate   DateTime
+  userId    String @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Embeddings {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  vector    Float[]
+  contentId String
+  model     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model RagContext {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  content   String
+  source    String?
+  userId    String @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model RiskScore {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  score     Float
+  reason    String?
+  userId    String @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model AnomalyDetection {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  description String
+  severity    String
+  userId      String @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Agent {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  name        String
+  description String?
+  userId      String @db.ObjectId
+  user        User     @relation(fields: [userId], references: [id])
+  tasks       Task[]
+  bids        Bid[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Task {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String?
+  status      String   @default("OPEN")
+  reward      Float
+  agentId     String? @db.ObjectId
+  agent       Agent?   @relation(fields: [agentId], references: [id])
+  bids        Bid[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Bid {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  amount    Float
+  agentId   String @db.ObjectId
+  agent     Agent    @relation(fields: [agentId], references: [id])
+  taskId    String @db.ObjectId
+  task      Task     @relation(fields: [taskId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Transaction {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  amount    Float
+  userId    String @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id])
+  type      String   // e.g., \"PAYMENT\", \"REWARD\"
+  status    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,20 @@
+{
+  "name": "analytics-ingest",
+  "version": "1.0.0",
+  "main": "src/index.ts",
+  "dependencies": {
+    "@clickhouse/client": "^1.4.0",
+    "nats": "^2.19.0",
+    "zod": "^3.22.0",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.2.2",
+    "@types/node": "^20.8.0",
+    "ts-node": "^10.9.1"
+  },
+  "scripts": {
+    "start": "ts-node src/index.ts",
+    "dev": "ts-node-dev --respawn src/index.ts"
+  }
+}

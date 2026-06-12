@@ -1,0 +1,23 @@
+{
+  "name": "@eco/database",
+  "version": "0.0.1",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "dependencies": {
+    "@eco/types": "workspace:*",
+    "@prisma/client": "5.22.0",
+    "dotenv": "^16.4.7"
+  },
+  "devDependencies": {
+    "prisma": "5.22.0",
+    "prisma-merge": "^0.2.0",
+    "typescript": "^6.0.3"
+  },
+  "prisma": {
+    "schema": "prisma/schema.prisma"
+  },
+  "scripts": {
+     "prisma:generate": "npm run prisma:merge && bunx prisma generate",
+    "prisma:merge": "prisma-merge -b \"prisma/schema.prisma\" -s \"prisma/schema/*.prisma\" -o \"prisma/schema.prisma\""
+  }
+}

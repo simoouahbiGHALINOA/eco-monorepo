@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eco-billing-service
+  namespace: eco
+  labels:
+    app: eco-billing-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: eco-billing-service
+  template:
+    metadata:
+      labels:
+        app: eco-billing-service
+    spec:
+      containers:
+        - name: eco-billing-service
+          image: eco-billing-service:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 6000
+          envFrom:
+            - configMapRef:
+                name: eco-service-config
+            - secretRef:
+                name: eco-service-secrets
+          env:
+            - name: PORT
+              value: "6000"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 6000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 6000
+            initialDelaySeconds: 20
+            periodSeconds: 20

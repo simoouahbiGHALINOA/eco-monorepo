@@ -1,0 +1,165 @@
+.header {
+  height: 2.5rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(0.5rem, 2vw, 1rem);
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 110;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+  backdrop-filter: blur(14px);
+  backface-visibility: hidden;
+  will-change: transform;
+
+  .leftSection {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 1rem);
+    min-width: 0;
+  }
+
+  .rightSection {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 1rem);
+    transition: opacity 0.3s ease-in;
+    flex-shrink: 0;
+  }
+
+  .hydrating {
+    opacity: 0;
+  }
+
+  .hydrated {
+    opacity: 1;
+  }
+
+  .authControls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .authButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-height: 2.25rem;
+  }
+
+  .authButton:hover {
+    background-color: var(--bg-primary);
+    border-color: var(--accent-color);
+    color: var(--text-primary);
+  }
+
+  .toggleButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    min-width: 2.25rem;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+    padding: 0;
+    flex-shrink: 0;
+
+    &:hover {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  .activeIcon {
+    color: var(--accent-color);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    min-width: 0;
+
+    .logoIcon {
+      background: var(--accent-color);
+      color: white;
+      font-size: 0.75rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brandName {
+      font-size: clamp(0.9rem, 2vw, 1rem);
+      color: var(--text-primary);
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0 0.5rem;
+    
+    .brand {
+      .brandName {
+        display: none;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    height: 2.25rem;
+    padding: 0 0.25rem;
+
+    .toggleButton {
+      width: 2rem;
+      height: 2rem;
+      min-width: 2rem;
+    }
+
+    .leftSection {
+      gap: 0.25rem;
+    }
+
+    .rightSection {
+      gap: 0.25rem;
+    }
+  }
+}

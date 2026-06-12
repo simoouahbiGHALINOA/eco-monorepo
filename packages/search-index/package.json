@@ -1,0 +1,18 @@
+{
+    "name":  "@eco/search-index",
+    "version":  "0.1.0",
+    "main":  "dist/index.js",
+    "types":  "dist/index.d.ts",
+    "scripts":  {
+                    "build":  "tsc",
+                    "dev":  "tsc --watch",
+                    "typecheck":  "tsc --noEmit"
+                },
+    "dependencies":  {
+                         "@eco/knowledge-graph":  "workspace:*",
+                         "lucide-react":  "^0.263.0"
+                     },
+    "devDependencies":  {
+                            "typescript":  "^5"
+                        }
+}

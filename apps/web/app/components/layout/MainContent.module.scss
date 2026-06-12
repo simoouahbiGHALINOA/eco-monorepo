@@ -1,0 +1,82 @@
+.mainContent {
+  /* Layout constraints */
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  
+  /* Smooth transitions */
+  transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+}
+
+/* Safe Area Container */
+.safeArea {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+  padding-bottom: 3rem;
+  box-sizing: border-box;
+  
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  flex: 1;
+}
+
+/* Desktop Responsive - Keep content centered */
+@media (min-width: 1024px) {
+  .safeArea {
+    max-width: 1200px;
+    padding: 2rem;
+  }
+}
+
+/* Tablet Responsive */
+@media (max-width: 1023px) {
+  .mainContent {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  
+  .safeArea {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .mainContent {
+    overflow-y: auto;
+  }
+  
+  .safeArea {
+    padding: 1rem;
+    gap: 1.5rem;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .safeArea {
+    padding: 0.75rem;
+    gap: 1rem;
+  }
+}
+
+/* Very Small Screens */
+@media (max-width: 360px) {
+  .safeArea {
+    padding: 0.5rem;
+    gap: 0.75rem;
+  }
+}

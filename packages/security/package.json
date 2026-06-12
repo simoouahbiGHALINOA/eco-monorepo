@@ -1,0 +1,26 @@
+{
+  "name": "@eco/security",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+   "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },    
+  "scripts": {
+    "build": "tsc && node -e \"const fs=require('fs'),path=require('path');const src='./dist/security/src';const dst='./dist';if(fs.existsSync(src)){fs.readdirSync(src).forEach(f=>{const s=path.join(src,f),d=path.join(dst,f);fs.copyFileSync(s,d);});fs.rmSync('./dist/security',{recursive:true});}\"",
+    "typecheck": "tsc --noEmit"
+  },
+  
+  "dependencies": {
+    "@eco/contracts": "workspace:*",
+    "@eco/database": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+  
+}

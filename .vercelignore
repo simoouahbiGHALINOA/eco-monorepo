@@ -1,0 +1,40 @@
+node_modules/
+**/node_modules/
+.env
+.env.*
+.DS_Store
+dist/
+build/
+.turbo/
+.vercel/
+.vercelignore
+.git/
+.gitignore
+.idea/
+.vscode/
+.next/
+out/
+coverage/
+venv/
+__pycache__/
+*.log
+
+# Rust/Cargo build artifacts
+**/target/
+**/target/**
+
+# Next.js build output
+apps/web/.next/
+
+# Compiled binaries / packages
+**/dist/
+**/build/
+
+# Lockfiles
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Local generated files
+*.tgz
+*.tar.gz

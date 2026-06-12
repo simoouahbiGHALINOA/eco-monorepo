@@ -1,0 +1,17 @@
+{
+    "name":  "@eco/spatial-intelligence",
+    "version":  "0.1.0",
+    "main":  "dist/index.js",
+    "types":  "dist/index.d.ts",
+    "scripts":  {
+                    "build":  "tsc",
+                    "typecheck":  "tsc --noEmit"
+                },
+    "dependencies":  {
+                         "@eco/digital-twin":  "workspace:*",
+                         "tslib":  "^2.6.0"
+                     },
+    "devDependencies":  {
+                            "typescript":  "^5.0.0"
+                        }
+}

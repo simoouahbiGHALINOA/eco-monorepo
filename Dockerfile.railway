@@ -1,0 +1,32 @@
+FROM oven/bun:1.3-alpine
+
+# Install OS dependencies for Prisma and other native modules
+RUN apk add --no-cache openssl libc6-compat
+
+# Set the WORKDIR to the root
+WORKDIR /app
+
+# Copy the entire project context to preserve monorepo structure
+COPY . .
+
+# Install all workspace dependencies from the root
+RUN rm -rf node_modules bun.lockb && bun install
+
+# Manually copy internal @eco packages to root node_modules to resolve Bun workspace resolution issues
+RUN mkdir -p node_modules/@eco && \
+    cp -r packages/storage node_modules/@eco/storage && \
+    ln -s /app/packages/database /app/node_modules/@eco/database && \
+    ln -s /app/packages/contracts /app/node_modules/@eco/contracts && \
+    ln -s /app/packages/types /app/node_modules/@eco/types && \
+    ln -s /app/packages/auth /app/node_modules/@eco/auth && \
+    ln -s /app/packages/brain /app/node_modules/@eco/brain && \
+    ln -s /app/packages/security /app/node_modules/@eco/security
+
+# Generate Prisma clients to ensure database readiness
+RUN bunx prisma generate --schema=packages/database/prisma/schema.prisma
+
+# Expose the gateway port
+EXPOSE 80
+
+# Default command to start the gateway, overrideable in Railway UI for 'Super-Container' startup
+CMD ["bun", "run", "index.js"]

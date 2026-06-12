@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "baseUrl": ".",
+    "rootDir": "../../",
+    "outDir": "./dist",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "ignoreDeprecations": "5.0",
+    "forceConsistentCasingInFileNames": true,
+    "allowJs": true,
+    "paths": {
+      "@eco/brain": ["../../packages/brain/src/index.ts"],
+      "@eco/brain/observability-layer": ["../../packages/brain/src/observability-layer.ts"],
+      "@eco/security": ["../../packages/security/src/index.ts"],
+      "@eco/contracts": ["../../packages/contracts/src/index.ts"],
+      "@eco/contracts/tenant/org-rbac": ["../../packages/contracts/src/tenant/org-rbac.ts"],
+      "@eco/config": ["../../packages/config/index.ts"],
+      "@eco/config/*": ["../../packages/config/*"],
+      "@eco/config/ports.js": ["../../packages/config/ports.js"]
+    }
+  },
+  "include": ["index.ts", "../../packages/brain/src/**/*"]
+}

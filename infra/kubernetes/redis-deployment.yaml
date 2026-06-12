@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eco-redis
+  namespace: eco
+  labels:
+    app: eco-redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: eco-redis
+  template:
+    metadata:
+      labels:
+        app: eco-redis
+    spec:
+      containers:
+        - name: eco-redis
+          image: redis:7-alpine
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 6379
+          readinessProbe:
+            tcpSocket:
+              port: 6379
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          livenessProbe:
+            tcpSocket:
+              port: 6379
+            initialDelaySeconds: 20
+            periodSeconds: 20

@@ -1,0 +1,18 @@
+FROM node:20-bullseye-slim AS base
+
+WORKDIR /workspace
+
+RUN apt-get update \
+  && apt-get install -y curl python3 build-essential git ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+RUN curl -fsSL https://bun.sh/install | bash -s -- --prefix /opt/bun
+ENV PATH="/opt/bun/bin:$PATH"
+
+# Copy workspace manifest and sources to support bun workspace resolution.
+COPY bun.lock package.json ./
+COPY apps ./apps
+COPY packages ./packages
+COPY services ./services
+
+RUN bun install --no-check

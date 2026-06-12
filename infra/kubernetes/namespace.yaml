@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: eco
+  labels:
+    name: eco
+    purpose: production-infrastructure

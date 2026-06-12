@@ -1,0 +1,24 @@
+server:
+  http_listen_port: 3100
+
+receivers:
+  otlp:
+    protocols:
+      http:
+      grpc:
+
+exporters:
+  logging:
+    loglevel: info
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [logging]
+
+storage:
+  trace:
+    backend: local
+    local:
+      path: /tmp/tempo

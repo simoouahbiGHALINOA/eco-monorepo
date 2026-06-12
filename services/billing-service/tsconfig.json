@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "outDir": "./dist",
+    "rootDir": "../..",
+    "noImplicitAny": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@eco/config": ["../../packages/config/index.ts"],
+      "@eco/config/*": ["../../packages/config/*"],
+      "@eco/config/ports.js": ["../../packages/config/ports.js"],
+      "@eco/database": ["../../packages/database/index.ts"]
+    },
+    "forceConsistentCasingInFileNames": true,
+    "types": ["node", "express", "cors"]
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules"]
+}

@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eco-auth
+  namespace: eco
+  labels:
+    app: eco-auth
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: eco-auth
+  template:
+    metadata:
+      labels:
+        app: eco-auth
+    spec:
+      containers:
+        - name: eco-auth
+          image: eco-auth:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3006
+          envFrom:
+            - configMapRef:
+                name: eco-service-config
+            - secretRef:
+                name: eco-service-secrets
+          env:
+            - name: PORT
+              value: "3006"
+          readinessProbe:
+            tcpSocket:
+              port: 3006
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          livenessProbe:
+            tcpSocket:
+              port: 3006
+            initialDelaySeconds: 20
+            periodSeconds: 20

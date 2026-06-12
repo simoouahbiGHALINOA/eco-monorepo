@@ -1,0 +1,14 @@
+{
+  "name": "@eco/goals",
+  "version": "1.0.0",
+  "description": "Goal Management System for ECO",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,13 @@
+{
+    "name": "@eco/cyber-defense",
+    "version": "0.1.0",
+    "main": "index.ts",
+    "types": "index.ts",
+    "dependencies": {
+        "@eco/knowledge-graph": "workspace:*"
+    },
+    "devDependencies": {
+        "typescript": "^6.0.3"
+    },
+    "scripts": {}
+}

@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: brain-api
+  labels:
+    app: brain-api
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: brain-api
+  template:
+    metadata:
+      labels:
+        app: brain-api
+    spec:
+      containers:
+        - name: brain-api
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.service.port }}
+          env:
+            - name: NODE_ENV
+              value: {{ .Values.env.NODE_ENV | quote }}
+            - name: BRAIN_API_PORT
+              value: {{ .Values.env.BRAIN_API_PORT | quote }}
+            - name: NATS_URL
+              value: {{ .Values.env.NATS_URL | quote }}
+            - name: CLICKHOUSE_HOST
+              value: {{ .Values.env.CLICKHOUSE_HOST | quote }}
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: {{ .Values.env.OTEL_EXPORTER_OTLP_ENDPOINT | quote }}
+          resources:
+            requests:
+              cpu: {{ .Values.resources.requests.cpu }}
+              memory: {{ .Values.resources.requests.memory }}
+            limits:
+              cpu: {{ .Values.resources.limits.cpu }}
+              memory: {{ .Values.resources.limits.memory }}

@@ -1,0 +1,55 @@
+import { ModelMetadata } from '@eco/model-marketplace';
+
+export const mockModels: ModelMetadata[] = [
+  {
+    id: 'gpt-4-turbo',
+    name: 'GPT-4 Turbo',
+    version: '2024-04-09',
+    provider: 'openai',
+    capabilities: {
+      contextWindow: 128000,
+      maxOutputTokens: 4096,
+      supportsVision: true,
+      supportsTools: true,
+      modalities: ['text', 'image'],
+    },
+    benchmarks: { MMLU: 86.4, HumanEval: 67.1, GSM8K: 83.0 },
+    pricing: { inputTokenPrice: 0.01, outputTokenPrice: 0.03 },
+    category: 'reasoning',
+    status: 'stable',
+  },
+  {
+    id: 'claude-3-opus',
+    name: 'Claude 3 Opus',
+    version: '1.0',
+    provider: 'anthropic',
+    capabilities: {
+      contextWindow: 200000,
+      maxOutputTokens: 4096,
+      supportsVision: true,
+      supportsTools: true,
+      modalities: ['text', 'image'],
+    },
+    benchmarks: { MMLU: 86.8, HumanEval: 64.5, GSM8K: 84.0 },
+    pricing: { inputTokenPrice: 0.015, outputTokenPrice: 0.045 },
+    category: 'reasoning',
+    status: 'stable',
+  },
+  {
+    id: 'llama-3-70b',
+    name: 'Llama 3 70B',
+    version: '1.0',
+    provider: 'local',
+    capabilities: {
+      contextWindow: 8192,
+      maxOutputTokens: 4096,
+      supportsVision: false,
+      supportsTools: true,
+      modalities: ['text'],
+    },
+    benchmarks: { MMLU: 82.0, HumanEval: 60.0, GSM8K: 75.0 },
+    pricing: { inputTokenPrice: 0.002, outputTokenPrice: 0.008 },
+    category: 'general',
+    status: 'stable',
+  },
+];

@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eco-nats
+  namespace: eco
+  labels:
+    app: eco-nats
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: eco-nats
+  template:
+    metadata:
+      labels:
+        app: eco-nats
+    spec:
+      containers:
+        - name: eco-nats
+          image: nats:latest
+          imagePullPolicy: IfNotPresent
+          args:
+            - -js
+          ports:
+            - containerPort: 4222
+            - containerPort: 8222
+          readinessProbe:
+            tcpSocket:
+              port: 4222
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          livenessProbe:
+            tcpSocket:
+              port: 4222
+            initialDelaySeconds: 20
+            periodSeconds: 20

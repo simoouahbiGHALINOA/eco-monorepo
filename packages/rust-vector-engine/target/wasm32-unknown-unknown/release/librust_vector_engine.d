@@ -1,0 +1,1 @@
+C:\Users\simoo\OneDrive\Bureau\ECO\packages\rust-vector-engine\target\wasm32-unknown-unknown\release\librust_vector_engine.rlib: C:\Users\simoo\OneDrive\Bureau\ECO\packages\rust-vector-engine\src\lib.rs

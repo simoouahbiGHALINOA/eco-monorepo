@@ -1,0 +1,90 @@
+.layoutContainer {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+.layoutContent {
+  display: flex;
+  flex: 1;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  flex-direction: row;
+  min-height: 0;
+}
+
+.contentArea {
+  display: flex;
+  flex: 1;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  flex-direction: row;
+}
+
+/* Static-Only Initial State */
+.layout-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+/* Base state is "collapsed" (sidebars hidden/minimized) */
+.collapsed {
+  --sidebar-left-width: 0px;
+  --sidebar-right-width: 0px;
+}
+
+/* 
+  CSS-Only Visibility System
+  These classes ensure that sidebars are hidden and don't occupy space 
+  before JS hydration.
+*/
+.sidebarClosedLeft {
+  width: 0 !important;
+  transform: translateX(-100%) !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.sidebarClosedRight {
+  width: 0 !important;
+  transform: translateX(100%) !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.headerSkeleton {
+  height: 2.5rem;
+  width: 100%;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+  z-index: 100;
+}
+
+.footerSkeleton {
+  height: 2.5rem;
+  width: 100%;
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.contentArea > * {
+  transition: transform 0.3s ease, width 0.3s ease, margin 0.3s ease;
+}

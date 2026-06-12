@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: eco-service-config
+  namespace: eco
+data:
+  API_PORT: "3000"
+  AUTH_PORT: "3006"
+  BRAIN_API_PORT: "4000"
+  BILLING_PORT: "6000"
+  REDIS_URL: "redis://redis:6379"
+  NATS_URL: "nats://nats:4222"
+  CLICKHOUSE_HOST: "http://clickhouse:8123"
+  CLIENT_URL: "https://eco.example.com"
+  NODE_ENV: "production"

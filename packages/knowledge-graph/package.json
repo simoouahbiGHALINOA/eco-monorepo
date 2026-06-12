@@ -1,0 +1,17 @@
+{
+    "name": "@eco/knowledge-graph",
+    "version": "0.1.0",
+    "main": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "scripts": {
+        "build": "tsc",
+        "test": "jest",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@eco/memory-graph": "workspace:*"
+    },
+    "devDependencies": {
+        "typescript": "^6.0.3"
+    }
+}

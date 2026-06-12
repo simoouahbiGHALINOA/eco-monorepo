@@ -1,0 +1,15 @@
+{
+    "name": "@eco/digital-twin",
+    "version": "0.0.1",
+    "main": "./src/index.ts",
+    "types": "./src/index.ts",
+    "dependencies": {
+        "tslib": "^2.6.2"
+    },
+    "devDependencies": {
+        "typescript": "^6.0.3"
+    },
+    "scripts": {
+        "typecheck": "tsc --noEmit"
+    }
+}

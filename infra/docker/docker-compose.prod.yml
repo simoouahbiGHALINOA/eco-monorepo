@@ -1,0 +1,164 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${DB_NAME:-eco_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-eco_db}"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -h localhost ping | grep PONG"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+
+  nats:
+    image: nats:latest
+    restart: unless-stopped
+    command: -js
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+    healthcheck:
+      test: ["CMD-SHELL", "nats --server nats://localhost:4222 health check || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    restart: unless-stopped
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8123/ping || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+
+  api:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - REDIS_URL=redis://redis:6379
+      - NATS_URL=nats://nats:4222
+    depends_on:
+      - postgres
+      - redis
+      - nats
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+
+  auth:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.auth
+    restart: unless-stopped
+    ports:
+      - "3006:3006"
+    environment:
+      - NODE_ENV=production
+      - PORT=3006
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/eco_db
+      - JWT_SECRET=${JWT_SECRET}
+      - REFRESH_TOKEN_SECRET=${REFRESH_TOKEN_SECRET}
+    depends_on:
+      - postgres
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 5 bash -lc 'cat < /dev/null > /dev/tcp/localhost/3006'" ]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+
+  brain-api:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.brain-api
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=production
+      - BRAIN_API_PORT=4000
+      - NATS_URL=nats://nats:4222
+      - CLICKHOUSE_HOST=http://clickhouse:8123
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://tempo:4318/v1/traces
+    depends_on:
+      - nats
+      - clickhouse
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4000/health"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+
+  billing-service:
+    build:
+      context: ../..
+      dockerfile: services/billing-service/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "6000:6000"
+    environment:
+      - NODE_ENV=production
+      - PORT=6000
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/eco_db
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
+      - CLIENT_URL=${CLIENT_URL:-https://eco.example.com}
+    depends_on:
+      - postgres
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:6000/health"]
+      interval: 20s
+      timeout: 10s
+      retries: 5
+
+  analytics-ingest:
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile.analytics-ingest
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - CLICKHOUSE_HOST=http://clickhouse:8123
+      - NATS_URL=nats://nats:4222
+    depends_on:
+      - nats
+      - clickhouse
+
+volumes:
+  postgres_data:
+  redis_data:
+  clickhouse_data:

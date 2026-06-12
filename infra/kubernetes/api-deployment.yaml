@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eco-api
+  namespace: eco
+  labels:
+    app: eco-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: eco-api
+  template:
+    metadata:
+      labels:
+        app: eco-api
+    spec:
+      containers:
+        - name: eco-api
+          image: eco-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: eco-service-config
+            - secretRef:
+                name: eco-service-secrets
+          env:
+            - name: PORT
+              value: "3000"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 20

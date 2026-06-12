@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: eco-core-infra
+  namespace: argocd
+spec:
+  project: eco-project
+  source:
+    repoURL: 'https://github.com/your-org/eco.git'
+    targetRevision: HEAD
+    path: infra/helm/core-infra
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: eco-infra
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

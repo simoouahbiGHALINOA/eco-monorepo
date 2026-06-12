@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eco-clickhouse
+  namespace: eco
+  labels:
+    app: eco-clickhouse
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: eco-clickhouse
+  template:
+    metadata:
+      labels:
+        app: eco-clickhouse
+    spec:
+      containers:
+        - name: eco-clickhouse
+          image: clickhouse/clickhouse-server:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8123
+            - containerPort: 9000
+          readinessProbe:
+            httpGet:
+              path: /ping
+              port: 8123
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          livenessProbe:
+            httpGet:
+              path: /ping
+              port: 8123
+            initialDelaySeconds: 45
+            periodSeconds: 30

@@ -1,0 +1,19 @@
+replicaCount: 1
+image:
+  repository: postgres
+  tag: 16-alpine
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 5432
+resources:
+  requests:
+    cpu: 200m
+    memory: 256Mi
+  limits:
+    cpu: 1
+    memory: 1Gi
+env:
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: postgres
+  POSTGRES_DB: eco_db
