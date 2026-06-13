@@ -1,13 +1,9 @@
 server:
   http_listen_port: 9555
   grpc_listen_port: 4456
-  ring 0:
-    vile_address: 127.0.0.1
-    preference: 10
 
-current_label:
-  - name: job
-    value: promtail
+clients:
+  - url: http://eco-loki:3100/loki/api/v1/push
 
 scrape_configs:
   - job_name: docker

@@ -123,6 +123,11 @@ func main() {
 	go handleMessages()
 
 	http.HandleFunc("/ws", corsMiddleware(handleConnections))
+	http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusOK)
+		fmt.Fprintf(w, `{"status": "ok", "service": "realtime-service"}`)
+	})
 	http.HandleFunc("/api/realtime/broadcast", corsMiddleware(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
 			http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)

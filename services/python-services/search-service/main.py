@@ -2,21 +2,17 @@ from fastapi import FastAPI
 import uvicorn
 from fastapi.middleware.cors import CORSMiddleware
 import os
+from prometheus_client import make_asgi_app
 
 app = FastAPI()
+
+# Add Prometheus metrics endpoint
+metrics_app = make_asgi_app()
+app.mount("/metrics", metrics_app)
 
 # CORS Configuration
 allowed_origins = os.getenv("ALLOWED_ORIGINS", "").split(",")
 if not allowed_origins or allowed_origins == [""]:
-    # Default: Allow localhost and any .vercel.app subdomain
-    # Note: FastAPI CORSMiddleware doesn't support regex for allow_origins,
-    # so for flexible patterns we typically use allow_origins=["*"] 
-    # and handle logic in a custom middleware or use a broader list.
-    # However, for standard Vercel deployments, we can use a broad allow if we trust the proxy
-    # or list specific ones. To strictly follow the "flexible" request:
-    # we use allow_origins=["*"] but since the user wants specific pattern check,
-    # for FastAPI the most common flexible way is allow_origins=["*"].
-    # To be more specific while remaining flexible, we'll use a list if provided, else "*".
     origins = ["*"]
 else:
     origins = allowed_origins
@@ -28,6 +24,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.get("/health")
+async def health_check():
+    return {"status": "ok"}
 
 @app.get("/")
 async def root():

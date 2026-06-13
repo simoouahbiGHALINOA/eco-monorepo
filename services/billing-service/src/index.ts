@@ -19,14 +19,7 @@ function isOriginAllowed(origin: string | undefined) {
 
 app.use(helmet());
 app.use(cors({
-  origin: (origin, callback) => {
-    if (isOriginAllowed(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
-  credentials: true
+  origin: isOriginAllowed,
 }));
 
 // Stripe webhooks require the raw body to verify the signature

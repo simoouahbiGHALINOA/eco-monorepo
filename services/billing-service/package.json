@@ -4,7 +4,7 @@
   "description": "Billing and Subscription Engine for ECO",
   "main": "dist/index.js",
   "scripts": {
-    "start": "node dist/index.js",
+    "start": "bun run src/index.ts",
     "dev": "ts-node-dev --respawn src/index.ts",
     "build": "tsc"
   },

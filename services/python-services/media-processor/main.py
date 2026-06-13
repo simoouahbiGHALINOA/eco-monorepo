@@ -1,7 +1,16 @@
 from fastapi import FastAPI
 import uvicorn
+from prometheus_client import make_asgi_app
 
 app = FastAPI()
+
+# Add Prometheus metrics endpoint
+metrics_app = make_asgi_app()
+app.mount("/metrics", metrics_app)
+
+@app.get("/health")
+async def health_check():
+    return {"status": "ok"}
 
 @app.get("/")
 async def root():

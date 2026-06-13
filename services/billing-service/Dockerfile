@@ -19,7 +19,8 @@ COPY . .
 # Set working directory to the service and build
 WORKDIR /app/services/billing-service
 RUN bun run build
+RUN bunx prisma generate --schema=../../packages/database/prisma/schema.prisma
 
-EXPOSE 8080
+EXPOSE 6000
 
 CMD ["bun", "run", "start"]

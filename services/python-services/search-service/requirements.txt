@@ -3,3 +3,4 @@ uvicorn
 pydantic
 sentence-transformers
 faiss-cpu
+prometheus-client
